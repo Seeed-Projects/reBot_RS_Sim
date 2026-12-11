@@ -119,3 +119,40 @@
   .dual-view-switch { top: 82px; }
   .dual-cameras { top: 153px; }
 }
+
+/* The product window is shorter than the standalone playground. Give the
+   canvas and task controls separate space, including when cameras are open. */
+.dual-embedded .dual-app {
+  display: grid;
+  grid-template:
+    "header header" auto
+    "views  sidebar" auto
+    "scene  sidebar" minmax(0, 1fr)
+    "footer sidebar" auto / minmax(0, 1fr) clamp(210px, 29%, 340px);
+  height: 100dvh;
+  min-height: 0;
+  background: #f6f4eb;
+}
+.dual-embedded .dual-header { grid-area: header; position: static; padding: 8px 14px; background: #f6f4eb; border-bottom: 1px solid #dcded0; }
+.dual-embedded .dual-heading { display: none; }
+.dual-embedded .dual-view-switch { grid-area: views; position: static; max-width: none; margin: 0; padding: 5px 8px; gap: 2px; border: 0; border-radius: 0; }
+.dual-embedded .dual-view-switch button { padding: 6px 9px; }
+.dual-embedded #dual-viewport { grid-area: scene; position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+.dual-embedded .dual-footer { grid-area: footer; position: static; padding: 5px 12px; background: #f6f4eb; }
+.dual-sidebar { grid-area: sidebar; min-height: 0; overflow-y: auto; scrollbar-width: thin; border-left: 1px solid #dcded0; background: #fcfaf1; }
+.dual-embedded .dual-dock { position: static; transform: none; width: auto; padding: 12px; border: 0; border-radius: 0; background: none; box-shadow: none; backdrop-filter: none; }
+.dual-embedded .dual-task-header { flex-wrap: wrap; gap: 6px; }
+.dual-embedded #dual-task-details:not([hidden]) { display: flex; flex-direction: column; gap: 10px; }
+.dual-embedded .dual-mode-tabs { flex-wrap: wrap; margin: 0; }
+.dual-embedded #dual-grasp-mode { flex-basis: 100%; margin-left: 0; }
+.dual-embedded .dual-task-controls { display: grid; grid-template-columns: auto 1fr; margin: 0; }
+.dual-embedded #dual-task-select { grid-column: 1 / -1; width: 100%; }
+.dual-embedded .dual-objects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.dual-embedded .dual-object { padding: 6px; grid-template-columns: 14px minmax(0, 1fr); }
+.dual-embedded .dual-object small { white-space: normal; }
+.dual-embedded .dual-coop-phases, .dual-embedded .dual-layout-controls { margin: 0; }
+.dual-camera-panel { border-top: 1px solid #dcded0; }
+.dual-camera-panel summary { padding: 12px; font-size: 12px; font-weight: 600; color: #3e4935; cursor: pointer; }
+.dual-camera-panel summary:focus-visible { outline: 2px solid #608c4f; outline-offset: -3px; }
+.dual-embedded .dual-cameras { position: static; width: auto; max-height: none; overflow: visible; padding: 0 12px 12px; grid-template-columns: minmax(0, 1fr); }
+.dual-embedded .dual-cameras canvas { max-height: none; }
