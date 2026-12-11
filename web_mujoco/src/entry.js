@@ -1,9 +1,8 @@
 const variant = new URLSearchParams(window.location.search).get('variant');
 const phone = window.matchMedia('(max-width: 600px), (pointer: coarse) and (max-width: 1024px)');
-const loadEmbeddedScene = () => import('./pingpong/main.js');
 const sceneLoaders = new Map([
-  ['pingpong', phone.matches ? () => import('./pingpong/mobile.js') : loadEmbeddedScene],
-  ['stack', phone.matches ? () => import('./classic-mobile.js') : loadEmbeddedScene],
+  ['pingpong', phone.matches ? () => import('./pingpong/mobile.js') : () => import('./pingpong/desktop.js')],
+  ['stack', phone.matches ? () => import('./classic-mobile.js') : () => import('./pingpong/main.js')],
   ['rail-tea', () => import('./rail-main.js')],
   ['dual', () => import('./dual-main.js')]
 ]);

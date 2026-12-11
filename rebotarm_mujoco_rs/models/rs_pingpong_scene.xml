@@ -1,0 +1,134 @@
+<mujoco model="b601_rs_bounce">
+  <compiler angle="radian" meshdir="meshes" />
+
+  <option timestep="0.0005" integrator="implicitfast" />
+
+  <visual>
+    <global offwidth="1280" offheight="960" />
+  </visual>
+
+  <asset>
+    <mesh name="base_link" content_type="model/stl" file="base_link.STL" />
+    <mesh name="link1" content_type="model/stl" file="link1.STL" />
+    <mesh name="motor_2_3" content_type="model/stl" file="motor_2_3.STL" />
+    <mesh name="cnc2" content_type="model/stl" file="cnc2.STL" />
+    <mesh name="pla2_black" content_type="model/stl" file="pla2_black.STL" />
+    <mesh name="pla2_green" content_type="model/stl" file="pla2_green.STL" />
+    <mesh name="link2" content_type="model/stl" file="link2.STL" />
+    <mesh name="cnc3" content_type="model/stl" file="cnc3.STL" />
+    <mesh name="motor_4" content_type="model/stl" file="motor_4.STL" />
+    <mesh name="pla3_black_without_seeed_badge" content_type="model/stl" file="pla3_black_without_seeed_badge.STL" />
+    <mesh name="pla3_seeed_badge_with_counters" content_type="model/stl" file="pla3_seeed_badge_with_counters.STL" />
+    <mesh name="pla3_seeed_wordmark_backing" content_type="model/stl" file="pla3_seeed_wordmark_backing.STL" />
+    <mesh name="pla3_green" content_type="model/stl" file="pla3_green.STL" />
+    <mesh name="link3" content_type="model/stl" file="link3.STL" />
+    <mesh name="motor_5" content_type="model/stl" file="motor_5.STL" />
+    <mesh name="cnc4" content_type="model/stl" file="cnc4.STL" />
+    <mesh name="link4" content_type="model/stl" file="link4.STL" />
+    <mesh name="motor_6" content_type="model/stl" file="motor_6.STL" />
+    <mesh name="cnc5" content_type="model/stl" file="cnc5.STL" />
+    <mesh name="pla5_green" content_type="model/stl" file="pla5_green.STL" />
+    <mesh name="link5" content_type="model/stl" file="link5.STL" />
+    <mesh name="link6" content_type="model/stl" file="link6.STL" />
+    <mesh name="pla7_green" content_type="model/stl" file="pla7_green.STL" />
+    <mesh name="cnc7" content_type="model/stl" file="cnc7.STL" />
+    <mesh name="motor_7" content_type="model/stl" file="motor_7.STL" />
+    <mesh name="gripper_end" content_type="model/stl" file="gripper_end.STL" />
+    <mesh name="cnc_left" content_type="model/stl" file="cnc_left.STL" />
+    <mesh name="cnc_right" content_type="model/stl" file="cnc_right.STL" />
+    <mesh name="paddle_tcp" content_type="model/stl" file="pingpong/paddle_tcp.stl" />
+    <mesh name="tcp_bases" content_type="model/stl" file="pingpong/tcp_bases.stl" />
+  </asset>
+
+  <worldbody>
+    <geom name="table" size="1.5 1.5 0.01" type="plane" conaffinity="3" rgba="0.35 0.4 0.45 1" />
+    <camera name="front" quat="0.762476 0.482492 0.230511 0.364275" pos="1.05 -0.85 0.75" />
+    <light pos="0.5 -0.5 2" dir="-0.19245 0.19245 -0.96225" diffuse="0.8 0.8 0.8" />
+    <body name="base_link">
+      <inertial pos="2.87642e-06 -0.000122302 0.0243376" quat="4.41506e-06 0.707107 -4.41506e-06 0.707107" mass="1.2013" diaginertia="0.00275877 0.00213119 0.0013304" />
+      <geom quat="1 0 0 0" type="mesh" contype="2" group="1" rgba="0.055 0.065 0.06 1" density="0" mesh="base_link" />
+      <geom quat="1 0 0 0" type="mesh" contype="2" rgba="0.055 0.065 0.06 1" mesh="base_link" />
+      <body name="link1" pos="-0.00034283 -0.00098683 0.075">
+        <inertial pos="0.00817652 0.00122584 0.033142" quat="0.672066 0.672066 0.219836 -0.219836" mass="0.4658" diaginertia="0.000272817 0.000213413 0.00015464" />
+        <joint name="joint1" range="-0.5 0.5" actuatorfrcrange="-36 36" axis="0 0 -1" />
+        <geom quat="1 0 0 0" type="mesh" contype="2" group="1" rgba="0.72 0.76 0.73 1" density="0" mesh="link1" />
+        <geom quat="1 0 0 0" type="mesh" contype="2" rgba="0.72 0.76 0.73 1" mesh="link1" />
+        <body name="link2" pos="0.020343 0.027237 0.07" quat="0.707105 -0.707108 0 0">
+          <inertial pos="-0.0646343 0.0202916 -0.0271552" quat="0.00176765 0.707354 0.00179467 0.706855" mass="1.9641" diaginertia="0.0128139 0.0125599 0.000733734" />
+          <joint name="joint2" range="0.24 1.44" actuatorfrcrange="-36 36" />
+          <geom pos="0 0 0" quat="1 0 0 0" type="mesh" contype="2" group="1" rgba="0.045 0.052 0.049 1" density="0" mesh="motor_2_3" />
+          <geom pos="0 0 0" quat="1 0 0 0" type="mesh" contype="2" group="1" rgba="0.72 0.76 0.73 1" density="0" mesh="cnc2" />
+          <geom pos="0 0 0" quat="1 0 0 0" type="mesh" contype="2" group="1" rgba="0.09 0.106 0.102 1" density="0" mesh="pla2_black" />
+          <geom pos="0 0 0" quat="1 0 0 0" type="mesh" contype="2" group="1" rgba="0.725 0.835 0.118 1" density="0" mesh="pla2_green" />
+          <geom pos="0 0 0" quat="1 0 0 0" type="mesh" contype="2" rgba="0.725 0.835 0.118 1" mesh="link2" />
+          <body name="link3" pos="-0.236 0 0">
+            <inertial pos="0.0865213 -0.0398287 -0.0271069" quat="-0.00138181 0.704593 0.00278372 0.709605" mass="1.0273" diaginertia="0.00648251 0.00632715 0.000467564" />
+            <joint name="joint3" range="0.01 1.21" actuatorfrcrange="-36 36" axis="0 0 -1" />
+            <geom pos="0 0 0" quat="1 0 0 0" type="mesh" contype="2" group="1" rgba="0.72 0.76 0.73 1" density="0" mesh="cnc3" />
+            <geom pos="0 0 0" quat="1 0 0 0" type="mesh" contype="2" group="1" rgba="0.045 0.052 0.049 1" density="0" mesh="motor_4" />
+            <geom pos="0 0 0" quat="1 0 0 0" type="mesh" contype="2" group="1" rgba="0.09 0.106 0.102 1" density="0" mesh="pla3_black_without_seeed_badge" />
+            <geom pos="0 0 0" quat="1 0 0 0" type="mesh" contype="2" group="1" rgba="0.725 0.835 0.118 1" density="0" mesh="pla3_seeed_badge_with_counters" />
+            <geom pos="0 0 0" quat="1 0 0 0" type="mesh" contype="2" group="1" rgba="0.01 0.012 0.011 1" density="0" mesh="pla3_seeed_wordmark_backing" />
+            <geom pos="0 0 0" quat="1 0 0 0" type="mesh" contype="2" group="1" rgba="0.725 0.835 0.118 1" density="0" mesh="pla3_green" />
+            <geom pos="0 0 0" quat="1 0 0 0" type="mesh" contype="2" rgba="0.725 0.835 0.118 1" mesh="link3" />
+            <body name="link4" pos="0.228 -0.072746 0.0045">
+              <inertial pos="0.0379558 -0.0312452 -0.0314112" quat="0.610598 0.610598 0.356609 0.356609" mass="0.6781" diaginertia="0.000889199 0.00066742 0.000323241" />
+              <joint name="joint4" range="-0.57 1.03" actuatorfrcrange="-14 14" axis="0 0 -1" />
+              <geom pos="0 0 0" quat="1 0 0 0" type="mesh" contype="2" group="1" rgba="0.045 0.052 0.049 1" density="0" mesh="motor_5" />
+              <geom quat="1 0 0 0" type="mesh" contype="2" group="1" rgba="0.72 0.76 0.73 1" density="0" mesh="cnc4" />
+              <geom pos="0 0 0" quat="1 0 0 0" type="mesh" contype="2" rgba="0.72 0.76 0.73 1" mesh="link4" />
+              <body name="link5" pos="0.087 -0.048 -0.03075" quat="0.707105 -0.707108 0 0">
+                <inertial pos="-0.00618756 -0.0116402 0.0380487" quat="0.999776 -0.00287901 0.0209486 0.000445922" mass="0.5341" diaginertia="7.34598e-05 5.51539e-05 5.2956e-05" />
+                <joint name="joint5" range="-0.5 0.5" actuatorfrcrange="-14 14" axis="0 0 -1" />
+                <geom pos="0 0 0" quat="1 0 0 0" type="mesh" contype="2" group="1" rgba="0.045 0.052 0.049 1" density="0" mesh="motor_6" />
+                <geom quat="1 0 0 0" type="mesh" contype="2" group="1" rgba="0.72 0.76 0.73 1" density="0" mesh="cnc5" />
+                <geom type="mesh" contype="2" group="1" rgba="0.725 0.835 0.118 1" density="0" mesh="pla5_green" />
+                <geom quat="1 0 0 0" type="mesh" contype="2" rgba="0.725 0.835 0.118 1" mesh="link5" />
+                <body name="link6" pos="0.0365 0 0.048" quat="0.707105 0 0.707108 0">
+                  <inertial pos="1.80196e-05 2.48335e-08 0.00434806" quat="0.499994 0.500025 -0.499975 0.500006" mass="0.1" diaginertia="8.54299e-06 4.42274e-06 4.37186e-06" />
+                  <joint name="joint6" range="-0.5 0.5" actuatorfrcrange="-14 14" axis="0 0 -1" />
+                  <geom quat="1 0 0 0" type="mesh" contype="2" group="1" rgba="0.045 0.052 0.049 1" density="0" mesh="link6" />
+                  <geom quat="1 0 0 0" type="mesh" contype="2" rgba="0.045 0.052 0.049 1" mesh="link6" />
+                  <body name="gripper_end" pos="0 0 0.16621" quat="-2.59734e-06 0.707105 2.59735e-06 0.707108">
+                    <inertial pos="-0.107557 0.00548443 0.00734754" quat="0.504636 0.498456 -0.49563 0.501234" mass="0.4678" diaginertia="0.000453574 0.000373537 0.000158259" />
+                    <geom pos="0 0 0" quat="1 0 0 0" type="mesh" contype="2" group="1" rgba="0.725 0.835 0.118 1" density="0" mesh="pla7_green" />
+                    <geom pos="0 0 0" quat="1 0 0 0" type="mesh" contype="2" group="1" rgba="0.72 0.76 0.73 1" density="0" mesh="cnc7" />
+                    <geom pos="0 0 0" quat="1 0 0 0" type="mesh" contype="2" group="1" rgba="0.045 0.052 0.049 1" density="0" mesh="motor_7" />
+                    <geom pos="0 0 0" quat="1 0 0 0" type="mesh" contype="2" rgba="0.045 0.052 0.049 1" mesh="gripper_end" />
+                    <body name="gripper_left" pos="-0.041939 -7.3385e-05 0" quat="0.499998 0.5 -0.5 0.500002">
+                      <inertial pos="-0.00435219 0.0288722 0.00748104" quat="0.955668 0.212126 0.103223 0.176202" mass="0.0559" diaginertia="3.82931e-05 3.29113e-05 1.69442e-05" />
+                      <geom quat="1 0 0 0" type="mesh" contype="2" group="1" rgba="0.72 0.76 0.73 1" density="0" mesh="cnc_left" />
+                    </body>
+                    <body name="gripper_right" pos="-0.041939 7.3385e-05 0" quat="0.499998 -0.5 -0.5 -0.500002">
+                      <inertial pos="0.00435219 -0.0288722 0.00748104" quat="0.955668 -0.212126 -0.103223 0.176202" mass="0.0559" diaginertia="3.82931e-05 3.29113e-05 1.69442e-05" />
+                      <geom quat="1 0 0 0" type="mesh" contype="2" group="1" rgba="0.72 0.76 0.73 1" density="0" mesh="cnc_right" />
+                    </body>
+                    <body name="paddle" pos="0.050191 0 0.0205">
+                      <inertial pos="-0.0265564 0 -0.00784486" quat="-1.07545e-06 0.658647 -7.92876e-07 0.752452" mass="0.0885055" diaginertia="0.000303942 0.000222099 9.18728e-05" />
+                      <geom pos="-0.050191 0 -0.0205" quat="1 0 0 0" type="mesh" contype="2" group="1" density="0" mesh="paddle_tcp" />
+                      <geom pos="-0.050191 0 -0.0205" quat="1 0 0 0" type="mesh" contype="2" group="1" density="0" mesh="tcp_bases" />
+                      <geom size="0.075 0.0032" pos="0 0 -0.0032" type="cylinder" contype="2" />
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+    <body name="ball" pos="0.440009 7.08119e-07 0.629998">
+      <joint type="free" />
+      <geom name="ball" size="0.02" conaffinity="3" friction="0.3" solmix="10000" solref="-1000000 -90" solimp="0.95 0.99" rgba="1 0.5 0 1" mass="0.0027" />
+    </body>
+  </worldbody>
+
+  <actuator>
+    <general name="joint1_motor" joint="joint1" ctrlrange="-36 36" ctrllimited="true" />
+    <general name="joint2_motor" joint="joint2" ctrlrange="-36 36" ctrllimited="true" />
+    <general name="joint3_motor" joint="joint3" ctrlrange="-36 36" ctrllimited="true" />
+    <general name="joint4_motor" joint="joint4" ctrlrange="-14 14" ctrllimited="true" />
+    <general name="joint5_motor" joint="joint5" ctrlrange="-14 14" ctrllimited="true" />
+    <general name="joint6_motor" joint="joint6" ctrlrange="-14 14" ctrllimited="true" />
+  </actuator>
+</mujoco>

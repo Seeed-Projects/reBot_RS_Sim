@@ -1,0 +1,20 @@
+reBot Ping-Pong
+Copyright 2026 Yakamoz-27
+
+Software in this repository is licensed under the Apache License 2.0 (LICENSE).
+Hardware design files in hardware/ are licensed under CERN-OHL-W-2.0 (hardware/LICENSE).
+
+Third-party material
+--------------------
+- hardware/vendor/Soft_Gripper_Mount.step
+    Soft gripper base model by Seeed Studio, from https://github.com/Seeed-Projects/reBot-DevArm
+    (hardware/.../3D_Printed_Parts/Soft_Gripper/). Licensed under CERN-OHL-W-2.0.
+    Derived from it: assets/b601_rs/meshes/tools/tcp_bases.stl, hardware/out/soft_gripper_base_DM.*
+    and the mounting end of the printed tools (hardware/make_tools.py), same license.
+- assets/b601_rs/meshes/shared/, assets/b601_rs/meshes/visual/ and the arm part of assets/b601_rs/urdf/
+    reBot Arm B601-RS meshes and URDF by Seeed Studio. The mesh files are identical to
+    Rebot_Arm_description/RS/meshes/ in https://github.com/Seeed-Projects/reBot-DevArm, licensed under
+    CERN-OHL-W-2.0. The URDFs were generated from them by tools/make_urdf.py.
+- external/ (not included; cloned by the user, see README)
+    reBotArm_control_py, ReBot_Arm_DigitalTwin_RS:
+    each under its own license.

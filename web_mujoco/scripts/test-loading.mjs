@@ -5,6 +5,7 @@ import {createHash} from 'node:crypto';
 import loadMujoco from '@mujoco/mujoco';
 import { compileRemoteWasm } from '../src/wasm-loader.js';
 import {packStl} from './pack-stl.mjs';
+import {createSimulation} from '../src/pingpong/upstream/simulation.js';
 import {gzipSync} from 'node:zlib';
 import {parseIncludesAndMeshes} from '../src/model-source.js';
 
@@ -91,6 +92,7 @@ try {
   // covered independently by test-model-download.mjs using controlled byte streams.
   const sceneCases = [
     ['rs_grasp_scene.xml',66,'auto'],['rs_agv_scene.xml',92,'auto'],
+    ['rs_pingpong_scene.xml',36,'auto'],
     // Includes the coffee machine's visual anchor, body and top.
     ['rs_dual_tabletop_scene.xml',234,'auto'],['rs_dual_tabletop_scene.xml',234,'vfs']
   ];
@@ -137,6 +139,17 @@ try {
         assert.equal(startup.fileBackend,fileBackend==='auto'?'memfs':'vfs');
         console.log(`Loaded ${sceneXml} with ${startup.fileBackend}`);
         assert.deepEqual(roots(),before,'Native source files must be removed after compilation');
+        if (sceneXml === 'rs_pingpong_scene.xml') {
+          const config = JSON.parse(await readFile(new URL('../src/pingpong/config.json', import.meta.url)));
+          const actor = await readFile(new URL('../src/pingpong/actor.bin', import.meta.url));
+          const weights = new Float32Array(actor.buffer, actor.byteOffset, actor.byteLength / 4);
+          const simulation = createSimulation(mujoco, model, config, weights, data);
+          assert(simulation.release());
+          for (let i = 0; i < 600; i++) simulation.step();
+          assert(simulation.state.hits > 0, 'The shipped policy must bounce the ball with the shared meshes');
+          simulation.reset();
+          assert.equal(simulation.state.phase, 'ready');
+        }
         if(sceneXml==='rs_dual_tabletop_scene.xml') {
           const actual=snapshot(model,data);
           if(reference)assert.deepEqual(actual,reference,'Bulk loading must preserve geometry and stepped physics exactly');

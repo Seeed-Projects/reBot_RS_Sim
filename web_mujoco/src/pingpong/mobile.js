@@ -1,11 +1,7 @@
-import { loadMujocoModule } from '../load-model.js';
 import { createSimulationClock } from '../simulation-clock.js';
 import { createMobileControls } from '../mobile-controls.js';
-import { MODEL_VARIANTS } from '../model-variants.js';
 import { t } from '../i18n.js';
-import { loadDemo } from './upstream/assets.js';
-import { createSimulation } from './upstream/simulation.js';
-import { createView } from './upstream/view.js';
+import { loadPingpong } from './load-pingpong.js';
 
 document.documentElement.dataset.modelVariant = 'pingpong';
 document.body.innerHTML = '<main class="mobile-stage"><div id="bounce-view"></div><p class="mobile-load-status" role="status"></p></main>';
@@ -41,18 +37,10 @@ function updateReadings() {
   controls.updateReadings({ hits, apex: cm(apex), best: cm(bestApex), seconds: seconds.toFixed(1) });
 }
 
-async function readAsset(name, compressed) {
-  const url = new URL('demo/' + name, MODEL_VARIANTS.pingpong.embedUrl);
-  const response = await fetch(url);
-  if (!response.ok) throw new Error(name + ' (HTTP ' + response.status + ')');
-  if (!compressed) return response.arrayBuffer();
-  return new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
-}
-
 async function boot() {
-  const mujoco = await loadMujocoModule();
-  const { model, weights, config } = await loadDemo(mujoco, readAsset);
-  simulation = createSimulation(mujoco, model, config, weights);
+  const scene = await loadPingpong();
+  const { model, config, createView } = scene;
+  simulation = scene.simulation;
   view = createView(document.querySelector('#bounce-view'), model, simulation, config);
   clock = createSimulationClock(config.servoDt, { maxFrameSeconds: .08 });
   status.hidden = true;

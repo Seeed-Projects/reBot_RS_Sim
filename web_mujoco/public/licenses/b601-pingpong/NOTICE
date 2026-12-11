@@ -1,3 +1,4 @@
-The actor, assets, simulation and view modules are from the Welt-liu B601-RS ping-pong demo, revision a40fe0ecf161e8ec3b08caea6b4636ff780a2698.
-https://github.com/Welt-liu/rebot-b601-pingpong/tree/a40fe0ecf161e8ec3b08caea6b4636ff780a2698/web_mujoco/src
-License: Apache-2.0. The mobile player loads the model and learned policy from the original published demo.
+The ping-pong UI, simulation, policy and model are adapted from Welt-liu/rebot-b601-pingpong, revision a40fe0ecf161e8ec3b08caea6b4636ff780a2698.
+https://github.com/Welt-liu/rebot-b601-pingpong/tree/a40fe0ecf161e8ec3b08caea6b4636ff780a2698
+The desktop and mobile players use the reBot RS scene loader and shared arm meshes.
+Scene mesh paths have been adapted for this project. See UPSTREAM-NOTICE, LICENSE and CERN-OHL-W-2.0.txt for software and hardware attribution and terms.

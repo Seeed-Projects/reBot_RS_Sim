@@ -4,8 +4,7 @@ const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 const DROP_RADIUS = 0.12;
 const RECYCLE_DELAY = 1.1;
 
-export function createSimulation(mujoco, model, config, weights) {
-  const data = new mujoco.MjData(model);
+export function createSimulation(mujoco, model, config, weights, data) {
   const id = (type, name) => {
     const index = mujoco.mj_name2id(model, mujoco.mjtObj[`mjOBJ_${type}`].value, name);
     if (index < 0) throw new Error(`Missing MuJoCo ${type}: ${name}`);

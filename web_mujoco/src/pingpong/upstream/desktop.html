@@ -1,0 +1,119 @@
+<main class="sandbox" aria-label="reBot B601-RS 单球颠球仿真器">
+      <div
+        id="viewport"
+        class="viewport"
+        role="button"
+        tabindex="0"
+        aria-disabled="true"
+        aria-label="三维仿真视口。点击拍上方圆圈放置单球，按空格或回车在圆心放球，拖拽可旋转视角。"
+      ></div>
+
+      <div class="hud">
+        <header class="hud-top">
+          <div class="hud-top-left">
+            <div class="comic-card brand-card">
+              <div class="brand-badge" aria-hidden="true">
+                <span class="paddle-dot"></span>
+              </div>
+              <div class="brand-copy">
+                <div class="brand-title">
+                  <span>REBOT B601-RS</span>
+                  <span class="tag-pill">SINGLE BALL</span>
+                </div>
+                <div class="brand-sub" id="brand-sub">颠球仿真沙盒 · PPO v10 · 50 Hz</div>
+              </div>
+            </div>
+
+            <div id="status" class="comic-card osd-status" data-phase="loading" role="status" aria-live="polite">
+              <span class="osd-dot" aria-hidden="true"></span>
+              <span id="status-code" class="osd-code">BOOT</span>
+              <span id="status-text" class="osd-text">正在初始化仿真</span>
+            </div>
+          </div>
+
+          <div class="hud-top-right">
+            <div class="comic-card camcorder-osd" aria-label="运行状态">
+              <span class="osd-rec" aria-hidden="true"></span>
+              <span class="osd-meta">WASM</span>
+              <span class="osd-sep" aria-hidden="true"></span>
+              <span id="fps" class="osd-meta">-- FPS</span>
+              <span class="osd-sep" aria-hidden="true"></span>
+              <span id="osd-clock" class="osd-meta">T+00.0s</span>
+            </div>
+
+            <div class="view-controls" role="group" aria-label="视角预设与语言">
+              <button class="comic-btn view-btn is-active" type="button" data-view="default">默认</button>
+              <button class="comic-btn view-btn" type="button" data-view="side">侧视</button>
+              <button class="comic-btn view-btn" type="button" data-view="top">俯视</button>
+              <button id="lang-toggle" class="comic-btn lang-btn" type="button" aria-label="Switch to English" title="Switch to English">EN</button>
+              <button id="help-toggle" class="comic-btn icon-btn" type="button" aria-expanded="false" aria-controls="help-popover" title="操作说明">?</button>
+            </div>
+          </div>
+        </header>
+
+        <aside id="help-popover" class="comic-card help-popover" hidden>
+          <div class="bios-header">
+            <span>BIOS // CONTROLS</span>
+            <button id="help-close" class="help-close" type="button" aria-label="关闭说明">×</button>
+          </div>
+          <ul class="help-list">
+            <li><kbd>CLICK</kbd><span id="help-click">点击圆圈放置单球（再点会替换当前球）</span></li>
+            <li><kbd>SPACE</kbd><span id="help-space">在圆心快速放置 / 替换单球</span></li>
+            <li><kbd>DRAG</kbd><span id="help-drag">拖拽画面旋转视角 · 滚轮缩放</span></li>
+            <li><kbd>R</kbd><span id="help-reset">重置机械臂与本轮数据</span></li>
+            <li><kbd>V</kbd><span id="help-view">恢复默认视角</span></li>
+          </ul>
+        </aside>
+
+        <footer class="hud-bottom">
+          <div id="hint" class="hint-pill">点击拍上方圆圈放置单球 · 拖拽画面旋转 3D 视角</div>
+
+          <div class="dock">
+            <dl class="comic-card telemetry-card" aria-label="颠球统计数据">
+              <div class="stat-cell">
+                <dt><span id="label-hits">击球</span> <small>HITS</small></dt>
+                <dd id="hits">0</dd>
+              </div>
+              <div class="stat-cell">
+                <dt><span id="label-apex">峰值</span> <small>APEX</small></dt>
+                <dd><span id="apex">—</span><span class="unit">cm</span></dd>
+              </div>
+              <div class="stat-cell">
+                <dt><span id="label-best">最高</span> <small>BEST</small></dt>
+                <dd><span id="best">—</span><span class="unit">cm</span></dd>
+              </div>
+              <div class="stat-cell">
+                <dt><span id="label-seconds">时长</span> <small>TIME</small></dt>
+                <dd><span id="seconds">0.0</span><span class="unit">s</span></dd>
+              </div>
+            </dl>
+
+            <div class="action-group">
+              <button id="drop-btn" class="comic-btn primary-btn" type="button" disabled>
+                <span class="ball-glyph" aria-hidden="true"></span>
+                <span id="drop-label">放球</span>
+              </button>
+              <button id="reset" class="comic-btn secondary-btn" type="button" disabled>
+                <span class="reset-icon" aria-hidden="true"></span>
+                <span id="reset-label">重置</span>
+              </button>
+            </div>
+          </div>
+        </footer>
+      </div>
+
+      <div id="boot-overlay" class="boot-overlay" role="dialog" aria-modal="false" aria-label="仿真启动画面">
+        <div class="comic-card boot-card">
+          <div class="bios-header">
+            <span>REBOT BIOS v1.0 // MUJOCO WASM</span>
+            <span class="bios-badge">SINGLE BALL</span>
+          </div>
+          <div class="boot-body">
+            <h1>REBOT B601-RS<br /><span>PING-PONG SANDBOX</span></h1>
+            <p id="boot-message" class="boot-message">正在载入 MuJoCo WASM 物理引擎与机械臂模型…</p>
+            <div id="boot-bar" class="boot-bar" aria-hidden="true"><span></span></div>
+            <p id="error" class="boot-error" hidden></p>
+          </div>
+        </div>
+      </div>
+    </main>

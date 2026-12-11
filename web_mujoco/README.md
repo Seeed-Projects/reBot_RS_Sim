@@ -3,7 +3,7 @@
 纯网页 MuJoCo WASM 演示：用官方 `@mujoco/mujoco` 在浏览器里提供以下产品配置：
 
 - 标准机械臂（默认）：`rs_grasp_scene.xml`
-- 机械臂颠乒乓球：内嵌 Welt-Liu 的 B601-RS 单球颠球沙盒。
+- 机械臂颠乒乓球：基于 Welt-Liu 的 B601-RS 单球颠球沙盒。
 - 双臂家居桌面：`rs_dual_tabletop_scene.xml`，两只 B601-RS、完整餐厨角、六件桌面物品，支持杯勺协作和分类整理。
 - 叠叠乐：打开 `?variant=stack` 即可打开产品页最初的素色背景叠叠乐。手机体验会自动开始，画面下方可开始、暂停和复位。
 - 滑轨茶桌：`rs_rail_tea_scene.xml`，RXP45C 滑轨、B601-RS、胡桃木桌面和带长柄茶壶。
@@ -12,7 +12,7 @@
 
 页面顶部可直接切换配置，也可用 `?variant=arm` 或 `?variant=agv` 指定。不启动 ROS、不连真机。
 
-打开 `?variant=pingpong` 后，点击圆圈或“放球”开始，使用“侧视”或“俯视”观察击球，也可以点击“重置”重新开始。顶部菜单可切回其他场景。此场景由原站在线提供，需联网加载。[Welt-Liu 颠球沙盒](https://welt-liu.github.io/rebot-b601-pingpong/)
+打开 `?variant=pingpong` 后，点击圆圈或“放球”开始，使用“侧视”或“俯视”观察击球，也可以点击“重置”重新开始。顶部菜单可切回其他场景。桌面端和移动端共用机械臂加载器，策略和网格随本站发布。原始演示见 [Welt-Liu 颠球沙盒](https://welt-liu.github.io/rebot-b601-pingpong/)
 
 滑轨茶桌使用 [`?variant=rail-tea`](http://127.0.0.1:5173/?variant=rail-tea)。右侧滑块控制滑轨、六个关节和夹爪的位置目标；点击“开始倒茶”会复位至标准摆放，夹住长柄，沿滑轨移动后将茶壶前方壶嘴对准小杯并倾斜，倒茶后扶正并放回。可暂停、继续或复位。确认双指接触后使用仿真焊接约束辅助夹持；壶嘴对准杯口、足够高且茶壶倾斜后才显示水流。水流和杯内液面是动画效果，并非液体动力学仿真。动作针对已知摆放，不使用视觉识别。原模型的假设和碰撞近似见 [`RAIL_TEA_SOURCE_ZH.md`](../rebotarm_mujoco_rs/models/RAIL_TEA_SOURCE_ZH.md)。
 
