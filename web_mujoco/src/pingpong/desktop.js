@@ -1,3 +1,4 @@
+import { startVisibleFrameLoop } from './visible-frame-loop.js';
 import { loadPingpong } from './load-pingpong.js';
 import { mountSceneNavigation } from './navigation.js';
 import markup from './upstream/desktop.html?raw';
@@ -301,11 +302,6 @@ async function start() {
     button.addEventListener('click', () => selectView(button.dataset.view));
   }
 
-  document.addEventListener('visibilitychange', () => {
-    lastFrame = undefined;
-    remaining = 0;
-  });
-
   function frame(now) {
     remaining += Math.min(0.08, (now - (lastFrame ?? now)) / 1000);
     lastFrame = now;
@@ -328,11 +324,15 @@ async function start() {
       view.render();
       dirty = false;
     }
-    requestAnimationFrame(frame);
   }
 
   updateDisplay();
-  requestAnimationFrame(frame);
+  startVisibleFrameLoop(viewport, frame, () => {
+    lastFrame = undefined;
+    remaining = 0;
+    fpsFrames = 0;
+    fpsStamp = performance.now();
+  });
 }
 
 start().catch((failure) => {

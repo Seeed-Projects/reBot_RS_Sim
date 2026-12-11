@@ -1,3 +1,4 @@
+import { startVisibleFrameLoop } from './visible-frame-loop.js';
 import { createSimulationClock } from '../simulation-clock.js';
 import { createMobileControls } from '../mobile-controls.js';
 import { t } from '../i18n.js';
@@ -41,13 +42,14 @@ async function boot() {
   const scene = await loadPingpong();
   const { model, config, createView } = scene;
   simulation = scene.simulation;
-  view = createView(document.querySelector('#bounce-view'), model, simulation, config);
+  const viewport = document.querySelector('#bounce-view');
+  view = createView(viewport, model, simulation, config);
   clock = createSimulationClock(config.servoDt, { maxFrameSeconds: .08 });
   status.hidden = true;
   start();
   let lastReading = -Infinity;
   function draw(now) {
-    const steps = clock.steps(now, { paused: !playing || document.hidden });
+    const steps = clock.steps(now, { paused: !playing });
     for (let i = 0; i < steps; i++) simulation.step();
     if (playing && simulation.state.phase === 'finished' && !simulation.ball.visible) {
       playing = false;
@@ -58,10 +60,8 @@ async function boot() {
       lastReading = now;
     }
     if (view.stepCamera() || steps) view.render();
-    requestAnimationFrame(draw);
   }
-  document.addEventListener('visibilitychange', () => clock.reset());
-  requestAnimationFrame(draw);
+  startVisibleFrameLoop(viewport, draw, () => clock.reset());
 }
 boot().catch(error => {
   status.textContent = t('status.fail', { error: error.message });
